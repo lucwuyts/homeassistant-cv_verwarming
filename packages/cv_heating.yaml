@@ -58,8 +58,8 @@ input_number:
   cv_aanvoer_setpoint:
     name: CV aanvoer stapsgewijs
     min: 0
-    max: 60
-    step: 2
+    max: 65
+    step: 1
     initial: 0
     mode: slider
     icon: mdi:thermometer-chevron-up
@@ -468,11 +468,12 @@ automation:
       boost_setpoint: "{{ states('input_number.cv_boost_aanvoer_temp') | float(60) }}"
       dag: "{{ states('input_number.temp_wens_dag') | float(21) }}"
       nacht: "{{ states('input_number.temp_wens_nacht') | float(17) }}"
+      buiten_temp: "{{ state_attr('weather.wuytskes', 'temperature') | float(99) }}"
       delta_bureel: "{{ (dag if is_state('input_boolean.cv_bureel','on') else nacht) - states('sensor.cv_bureel_temperatuur_stabiel') | float(0) }}"
       delta_living: "{{ (dag if is_state('input_boolean.cv_living_aan','on') else nacht) - states('sensor.cv_living_temperatuur_stabiel') | float(0) }}"
       delta_keuken: "{{ (dag if is_state('input_boolean.cv_keuken_en_tussen_aan','on') else nacht) - states('sensor.cv_keuken_temperatuur_stabiel') | float(0) }}"
       max_delta: "{{ [delta_bureel | float, delta_living | float, delta_keuken | float] | max }}"
-      max_aanvoer: "{% if max_delta | float <= 0.75 %}36{% elif max_delta | float <= 1.25 %}42{% elif max_delta | float <= 2 %}50{% else %}60{% endif %}"
+      max_aanvoer: "{% if max_delta | float > 2 and buiten_temp | float <= 0 %}65{% elif max_delta | float <= 0.75 %}36{% elif max_delta | float <= 1.25 %}42{% elif max_delta | float <= 2 %}50{% else %}60{% endif %}"
       ramp_setpoint: "{{ states('input_number.cv_aanvoer_setpoint') | float(0) }}"
       ramp_elapsed: "{{ (as_timestamp(now()) - as_timestamp(states('input_datetime.cv_aanvoer_ramp_check'), 0)) | int(0) }}"
       ramp_progress: "{{ (delta_bureel | float > 0.3 and states('sensor.cv_bureel_temperatuur_stabiel') | float(0) >= states('input_number.cv_ramp_ref_bureel') | float(0) + 0.2) or (delta_living | float > 0.3 and states('sensor.cv_living_temperatuur_stabiel') | float(0) >= states('input_number.cv_ramp_ref_living') | float(0) + 0.2) or (delta_keuken | float > 0.3 and states('sensor.cv_keuken_temperatuur_stabiel') | float(0) >= states('input_number.cv_ramp_ref_keuken') | float(0) + 0.2) }}"

@@ -63,7 +63,7 @@ De ketel- en kraanregeling verwijzen verder naar de stabiele entity-id's in deze
 
 | Verwijzing | Waar aanpassen of wat doen |
 |---|---|
-| `weather.wuytskes` | Buitentemperatuurbron voor de OpenTherm Gateway; vervang in de automation `Buiten Temp CV` in `packages/cv_heating.yaml`, of schakel die automation uit. |
+| `weather.wuytskes` | Buitentemperatuurbron voor de OpenTherm Gateway en de koudeweerlimiet; vervang in `Buiten Temp CV` en `CV Control Setpoint Dynamisch` in `packages/cv_heating.yaml`, of schakel die logica uit. |
 | `gateway_id: otgw` | Vervang in de OpenTherm-acties door de gateway-id van jouw integratie. |
 | `RT`-kranen en ruimte-indeling | Wijs elke kraan toe aan de juiste HA-ruimte en laat de zichtbare naam met `RT` beginnen. Pas de ruimteargumenten in `Status CV - Alle ruimtes (script)` aan als jouw ruimtebenamingen verschillen. |
 | `climate.living_nest_living` | Alleen nodig voor de meegeleverde Nest/Living-koppeling. Vervang de entiteit of schakel die automations uit als je geen overeenkomstige Nest-thermostaat hebt. |

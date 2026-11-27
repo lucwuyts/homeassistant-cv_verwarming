@@ -65,7 +65,7 @@ De actieve automatisering `automation.cv_control_setpoint_dynamisch` controleert
 | Na vijf minuten geen kamerrespons van minstens 0,2 °C | Aanvoer met 2 °C verhogen, tot de limiet die past bij de warmtevraag |
 | Kamerrespons van minstens 0,2 °C | Aanvoer vasthouden en een nieuwe meetperiode starten |
 
-De maximale aanvoer is 36 °C bij een delta tot en met 0,75 °C, 42 °C tot en met 1,25 °C, 50 °C tot en met 2 °C en 60 °C bij grotere warmtevraag. Als de vraag afneemt, verlaagt de regelaar de limiet direct. De kamerrespons wordt alleen gemeten voor zones die nog warmtevraag hebben. Een actief OpenTherm-setpoint wordt periodiek vernieuwd om te voorkomen dat de OTGW-override verloopt. Bij einde warmtevraag wordt de override met setpoint 0 °C vrijgegeven.
+De maximale aanvoer is 36 °C bij een delta tot en met 0,75 °C, 42 °C tot en met 1,25 °C, 50 °C tot en met 2 °C en normaal 60 °C bij grotere warmtevraag. Is de warmtevraag groter dan 2 °C én is het buiten 0 °C of kouder, dan mag de limiet naar 65 °C. Als de vraag afneemt, verlaagt de regelaar de limiet direct. De kamerrespons wordt alleen gemeten voor zones die nog warmtevraag hebben. Een actief OpenTherm-setpoint wordt periodiek vernieuwd om te voorkomen dat de OTGW-override verloopt. Bij einde warmtevraag wordt de override met setpoint 0 °C vrijgegeven.
 
 ## 4. Radiatorkranen
 
