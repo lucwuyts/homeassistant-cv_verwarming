@@ -59,7 +59,7 @@ Er bestaat een afzonderlijke instelling **Nacht Keuken**. De actieve Tado-regeli
 
 ### Booststatus stuurt kranen en ketel
 
-Tijdens boost zet `script.cv_boost_zone_parameterized` de kranen van de gebooste zone naar 30 °C. De ketelregelaar gebruikt dan `input_number.cv_boost_aanvoer_temp` als OpenTherm-setpoint, behalve wanneer `input_boolean.cv_ketelsturing_ha_actief` uit staat.
+Tijdens boost zet `script.cv_boost_zone_parameterized` de kranen van de gebooste zone naar 30 °C zolang het lokale temperatuurtekort minstens 0,5 °C is. De ketelregelaar gebruikt dan `input_number.cv_boost_aanvoer_temp` als OpenTherm-setpoint, behalve wanneer `input_boolean.cv_ketelsturing_ha_actief` uit staat.
 
 ### Ieder uur OTGW herstart (los van het CV-package)
 
