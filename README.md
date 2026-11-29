@@ -11,7 +11,7 @@ Een Home Assistant-package voor centrale-verwarmingsregeling met thermostatische
 - Stuurt het CV-setpoint via de OpenTherm Gateway.
 - Beheert de bijbehorende helpers, boost, nachtlogica en diagnostische templates in één package.
 - Opent een kraan proportioneel verder naarmate een ruimte achterloopt. Vanaf een tekort van 0,5 °C vraagt de kraan het Tado-maximum van 30 °C en houdt die opdracht vast tot het tekort kleiner dan 0,5 °C wordt.
-- Start de cv-aanvoer bij warmtevraag op 30 °C. Zonder meetbare ruimteverwarming wordt de aanvoer in stappen van 2 °C verhoogd. Bij kleine tekorten geldt een lagere bovengrens.
+- Start de cv-aanvoer direct op 50 °C bij een tekort boven 2 °C, op 45 °C bij een tekort boven 1 °C tot en met 2 °C en anders op 30 °C. Een oplopend tekort tijdens een actieve cyclus verhoogt de aanvoer direct naar de passende startwaarde. Zonder meetbare ruimteverwarming wordt de aanvoer verder in stappen van 2 °C verhoogd. Als het tekort onder 0,5 °C komt, wordt de aanvoer iedere minuut met 2 °C afgebouwd tot de OpenTherm-override bij 8 °C wordt vrijgegeven.
 
 De precieze regelgrenzen en bediening staan in [`doc/01-Werking.md`](doc/01-Werking.md) en [`doc/06-Boost-en-noodstand.md`](doc/06-Boost-en-noodstand.md).
 

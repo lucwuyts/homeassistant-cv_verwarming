@@ -60,12 +60,12 @@ De actieve automatisering `automation.cv_control_setpoint_dynamisch` controleert
 | `cv_ketelsturing_ha_actief` uit | OpenTherm-setpoint 0 °C; rampstatus wordt gewist |
 | Boost actief | `input_number.cv_boost_aanvoer_temp`; boost opent de gekozen kranen |
 | Geen lopende vraag en grootste delta `<= 0,5 °C` | Geen nieuwe warmtevraag |
-| Lopende vraag en grootste delta `<= 0,3 °C` | OpenTherm-setpoint 0 °C en rampstatus wissen |
-| Nieuwe warmtevraag boven 0,5 °C | Kranen eerst proportioneel hoger instellen; daarna start de aanvoer op 30 °C |
-| Na vijf minuten geen kamerrespons van minstens 0,2 °C | Aanvoer met 2 °C verhogen, tot de limiet die past bij de warmtevraag |
+| Temperatuurtekort kleiner dan 0,5 °C en ramp actief | Aanvoer iedere minuut 2 °C verlagen; bij 8 °C wordt de override vrijgegeven met 0 °C |
+| Nieuwe warmtevraag boven 0,5 °C | Kranen eerst proportioneel hoger instellen; start de aanvoer op 50 °C bij een tekort boven 2 °C, 45 °C bij een tekort boven 1 °C tot en met 2 °C en anders op 30 °C |
+| Elke vijf minuten zonder kamerrespons van minstens 0,2 °C | Aanvoer met 2 °C verhogen, tot de limiet die past bij de warmtevraag |
 | Kamerrespons van minstens 0,2 °C | Aanvoer vasthouden en een nieuwe meetperiode starten |
 
-De maximale aanvoer is 36 °C bij een delta tot en met 0,75 °C, 42 °C tot en met 1,25 °C, 50 °C tot en met 2 °C en normaal 60 °C bij grotere warmtevraag. Is de warmtevraag groter dan 2 °C én is het buiten 0 °C of kouder, dan mag de limiet naar 65 °C. Als de vraag afneemt, verlaagt de regelaar de limiet direct. De kamerrespons wordt alleen gemeten voor zones die nog warmtevraag hebben. Een actief OpenTherm-setpoint wordt periodiek vernieuwd om te voorkomen dat de OTGW-override verloopt. Bij einde warmtevraag wordt de override met setpoint 0 °C vrijgegeven.
+De maximale aanvoer blijft begrensd op basis van de warmtevraag: 36 °C tot en met 0,75 °C tekort, 42 °C tot en met 1,25 °C, 50 °C tot en met 2 °C en normaal 60 °C bij grotere warmtevraag. Bij een tekort boven 2 °C en buitentemperatuur van 0 °C of lager is de limiet 65 °C. Een lagere limiet blokkeert verdere verhoging maar verlaagt de lopende aanvoer niet abrupt. Zodra het tekort kleiner dan 0,5 °C is, daalt de aanvoer iedere minuut met 2 °C tot 8 °C; daarna wordt de override vrijgegeven met 0 °C. De kamerrespons wordt alleen gemeten voor zones die nog warmtevraag hebben. Een actief OpenTherm-setpoint wordt periodiek vernieuwd om te voorkomen dat de OTGW-override verloopt.
 
 ## 4. Radiatorkranen
 
