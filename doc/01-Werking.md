@@ -73,7 +73,7 @@ De maximale aanvoer is 36 °C bij een delta tot en met 0,75 °C, 42 °C tot en m
 
 Het script zoekt per Home Assistant-ruimte alle `climate`-entiteiten waarvan de zichtbare naam met `RT` begint. Daardoor is de ruimtetoewijzing en naamgeving onderdeel van de regeling.
 
-Bij normale warmtevraag stelt het script de kraan proportioneel hoger in: `basis + 3 × delta`, met het Tado-maximum van 30 °C. Bij een tekort groter dan 2 °C gaat de kraan volledig open naar 30 °C. Die stand blijft vast tot het tekort kleiner dan 0,5 °C wordt; daarna verlaagt de instelling maximaal 0,5 °C per minuut. Stijgingen worden meteen toegepast. Zo loopt de kraan niet abrupt terug wanneer de warmtevraag afneemt. Zonder warmtevraag keert de instelling geleidelijk terug naar de basis. Tijdens boost gaan de kranen van de gebooste zone eveneens naar 30 °C zolang het lokale tekort minstens 0,5 °C is; Tussen volgt de Keuken-boost.
+Vanaf een lokaal tekort van 0,5 °C stelt het script de kraan meteen op het Tado-maximum van 30 °C. Die stand blijft vast tot het tekort kleiner dan 0,5 °C wordt; daarna verlaagt de instelling maximaal 0,5 °C per minuut. Bij kleinere tekorten gebruikt de regeling `basis + 3 × delta`. Stijgingen worden meteen toegepast. Zo blijft de kraan open tot de kamer bijna op temperatuur is en loopt hij daarna niet abrupt terug. Zonder warmtevraag keert de instelling geleidelijk terug naar de basis. Boost volgt dezelfde lokale 0,5 °C-drempel; Tussen volgt de Keuken-boost.
 
 Een kraansetpoint-wijziging kleiner dan 0,2 °C wordt niet verstuurd. Bij een ongewijzigd setpoint wordt de climate-service overgeslagen.
 

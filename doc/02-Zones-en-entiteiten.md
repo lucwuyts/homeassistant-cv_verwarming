@@ -65,7 +65,7 @@ De UI-helper **Gastenkamer Nacht Temp** hoort bij de gastenkamer en staat niet i
 
 Het aanwezige `script.cv_boost_zone_slim` zet bij een aanroep een zone en boost aan, legt een eindtijd 60 minuten later vast en controleert maximaal 60 minuten. In de onderzochte configuratie is geen directe automatisering gevonden die dit script aanroept; het kan handmatig of vanuit een dashboard worden gestart.
 
-De normale kraanregeling stelt het setpoint proportioneel hoger in wanneer een ruimte achterloopt. Bij meer dan 2 °C tekort gaat het setpoint naar het Tado-maximum van 30 °C en blijft daar tot het tekort kleiner dan 0,5 °C wordt. Dit is het ingestelde Tado-setpoint; de fysieke klepstand is niet als percentage beschikbaar in de geregistreerde entiteitsattributen. Tijdens boost gaan de kranen van de gebooste zone eveneens naar 30 °C zolang het lokale tekort minstens 0,5 °C is. De ketelregelaar gebruikt bij actieve boost `input_number.cv_boost_aanvoer_temp`, zolang `input_boolean.cv_ketelsturing_ha_actief` aan staat.
+Vanaf een lokaal tekort van 0,5 °C stelt de normale kraanregeling het Tado-maximum van 30 °C in en houdt dat vast tot het tekort kleiner wordt dan 0,5 °C. Dit is het ingestelde Tado-setpoint; de fysieke klepstand is niet als percentage beschikbaar in de geregistreerde entiteitsattributen. Tijdens boost geldt dezelfde lokale drempel. De ketelregelaar gebruikt bij actieve boost `input_number.cv_boost_aanvoer_temp`, zolang `input_boolean.cv_ketelsturing_ha_actief` aan staat.
 
 ## Overige helpers
 
