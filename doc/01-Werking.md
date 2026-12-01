@@ -62,7 +62,7 @@ De actieve automatisering `automation.cv_control_setpoint_dynamisch` controleert
 | Geen lopende vraag en grootste delta `<= 0,5 °C` | Geen nieuwe warmtevraag |
 | Temperatuurtekort kleiner dan 0,5 °C en ramp actief | Aanvoer iedere minuut 2 °C verlagen; bij 8 °C wordt de override vrijgegeven met 0 °C |
 | Nieuwe warmtevraag boven 0,5 °C | Kranen eerst proportioneel hoger instellen; start de aanvoer op 50 °C bij een tekort boven 2 °C, 45 °C bij een tekort boven 1 °C tot en met 2 °C en anders op 30 °C |
-| Elke vijf minuten zonder kamerrespons van minstens 0,2 °C | Aanvoer met 2 °C verhogen, tot de limiet die past bij de warmtevraag |
+| Elke vijftien minuten zonder kamerrespons van minstens 0,2 °C | Aanvoer met 2 °C verhogen, tot de limiet die past bij de warmtevraag |
 | Kamerrespons van minstens 0,2 °C | Aanvoer vasthouden en een nieuwe meetperiode starten |
 
 De maximale aanvoer blijft begrensd op basis van de warmtevraag: 36 °C tot en met 0,75 °C tekort, 42 °C tot en met 1,25 °C, 50 °C tot en met 2 °C en normaal 60 °C bij grotere warmtevraag. Bij een tekort boven 2 °C en buitentemperatuur van 0 °C of lager is de limiet 65 °C. Een lagere limiet blokkeert verdere verhoging maar verlaagt de lopende aanvoer niet abrupt. Zodra het tekort kleiner dan 0,5 °C is, daalt de aanvoer iedere minuut met 2 °C tot 8 °C; daarna wordt de override vrijgegeven met 0 °C. De kamerrespons wordt alleen gemeten voor zones die nog warmtevraag hebben. Een actief OpenTherm-setpoint wordt periodiek vernieuwd om te voorkomen dat de OTGW-override verloopt.
@@ -73,7 +73,7 @@ De maximale aanvoer blijft begrensd op basis van de warmtevraag: 36 °C tot en m
 
 Het script zoekt per Home Assistant-ruimte alle `climate`-entiteiten waarvan de zichtbare naam met `RT` begint. Daardoor is de ruimtetoewijzing en naamgeving onderdeel van de regeling.
 
-Vanaf een lokaal tekort van 0,5 °C stelt het script de kraan meteen op het Tado-maximum van 30 °C. Die stand blijft vast tot het tekort kleiner dan 0,5 °C wordt; daarna verlaagt de instelling maximaal 0,5 °C per minuut. Bij kleinere tekorten gebruikt de regeling `basis + 3 × delta`. Stijgingen worden meteen toegepast. Zo blijft de kraan open tot de kamer bijna op temperatuur is en loopt hij daarna niet abrupt terug. Zonder warmtevraag keert de instelling geleidelijk terug naar de basis. Boost volgt dezelfde lokale 0,5 °C-drempel; Tussen volgt de Keuken-boost.
+Vanaf een lokaal tekort van 0,5 °C stelt het script de kraan meteen op het Tado-maximum van 30 °C. Die stand blijft vast tot het tekort kleiner dan 0,5 °C wordt; daarna verlaagt de instelling maximaal 0,5 °C per minuut. Bij kleinere tekorten gebruikt de regeling `basis + 3 × delta`. Per kraan telt ze daar het positieve verschil tussen de kraanmeting en de stabiele ruimtesensor bij op, tot maximaal 2 °C; ook de gecorrigeerde instelling blijft begrensd op 30 °C. Stijgingen worden meteen toegepast. Zo compenseert de regeling dat de kraan lokaal vaak warmer meet dan de kamerthermostaat. Zonder warmtevraag keert de instelling geleidelijk terug naar de basis, met dezelfde lokale correctie. Boost volgt dezelfde lokale 0,5 °C-drempel; Tussen volgt de Keuken-boost.
 
 Een kraansetpoint-wijziging kleiner dan 0,2 °C wordt niet verstuurd. Bij een ongewijzigd setpoint wordt de climate-service overgeslagen.
 

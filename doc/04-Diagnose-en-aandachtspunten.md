@@ -39,7 +39,7 @@ Let op: bij een Home Assistant-herstart kan zo'n stabiele sensor eerst nog `unkn
 
 ### Geen warmtevraag geeft setpoint 0 °C
 
-De actieve ketelregelaar start bij `max_delta > 0,5 °C`. Bij een tekort onder 0,5 °C bouwt ze de lopende aanvoer iedere minuut met 2 °C af; bij 8 °C wordt de OpenTherm-override vrijgegeven. Bij warmtevraag stelt de kraanregeling de kranen proportioneel hoger in. Een nieuwe vraag start de aanvoer op 50 °C bij een tekort boven 2 °C, op 45 °C bij een tekort boven 1 °C tot en met 2 °C, en anders op 30 °C. Als na vijf minuten geen kamerrespons van minstens 0,2 °C zichtbaar is, verhoogt de regeling met 2 °C tot de limiet voor die vraag. Zodra het tekort onder 0,5 °C komt, verlaagt de regeling de aanvoer iedere minuut met 2 °C; op 8 °C wordt de OpenTherm-override vrijgegeven.
+De actieve ketelregelaar start bij `max_delta > 0,5 °C`. Bij een tekort onder 0,5 °C bouwt ze de lopende aanvoer iedere minuut met 2 °C af; bij 8 °C wordt de OpenTherm-override vrijgegeven. Bij warmtevraag stelt de kraanregeling de kranen proportioneel hoger in en corrigeert het setpoint per kraan met het positieve verschil tussen de kraanmeting en de stabiele ruimtesensor, tot maximaal +2 °C en maximaal 30 °C totaal. Een nieuwe vraag start de aanvoer op 50 °C bij een tekort boven 2 °C, op 45 °C bij een tekort boven 1 °C tot en met 2 °C, en anders op 30 °C. Als na vijftien minuten geen kamerrespons van minstens 0,2 °C zichtbaar is, verhoogt de regeling met 2 °C tot de limiet voor die vraag. Deze langere meetperiode houdt rekening met de tragere reactie van de ruimtesensor. Zodra het tekort onder 0,5 °C komt, verlaagt de regeling de aanvoer iedere minuut met 2 °C; op 8 °C wordt de OpenTherm-override vrijgegeven.
 
 ### Noodstand voor gewone thermostaat
 
